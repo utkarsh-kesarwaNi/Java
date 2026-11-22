@@ -1,4 +1,4 @@
-package com.uk.asynchronous;
+package com.uk.thread.runnable;
 
 public class ExecuteUsingRunnable {
 

@@ -1,4 +1,4 @@
-package com.uk.asynchronous;
+package com.uk.thread.runnable;
 
 public class TaskOneUsingRunnable implements Runnable {
     /*
@@ -15,5 +15,5 @@ public class TaskOneUsingRunnable implements Runnable {
     /*
     * One disadvantage is a Runnable, however, does not return a result and cannot throw a checked exception.
     * To overcome this we have Callable interface.
-    * */
+    */
 }

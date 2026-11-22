@@ -1,4 +1,4 @@
-package com.uk.asynchronous;
+package com.uk.thread.callable;
 
 import java.util.concurrent.Callable;
 
@@ -10,7 +10,7 @@ public class TaskOneUsingCallable implements Callable<String> {
     * A Runnable, however, does not return a result and cannot throw a checked exception.
     *
     * Callable<V> is also a Functional interface with one abstract method V call() with return type V
-    * */
+    */
 
     @Override
     public String call() throws Exception {

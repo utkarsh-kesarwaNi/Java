@@ -20,7 +20,11 @@ A comprehensive learning repository covering core Java concepts, advanced topics
 
 - [What are generics in Java?](src/com/uk/generic/Aquarium.java)
 
-### [What is a Thread?](src/com/uk/asynchronous/Thread.java)
+### [What is a Thread?](src/com/uk/thread/Thread.java)
+
+- [Why virtual threads were engineered?](src/com/uk/thread/virtualthread/WHY.java)
+- [Platform thread](src/com/uk/thread/virtualthread/PlatformThread.java)
+- [Virtual thread](src/com/uk/thread/virtualthread/VirtualThread.java)
 
 ---
 
