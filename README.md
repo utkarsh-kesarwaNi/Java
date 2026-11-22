@@ -4,9 +4,9 @@ A comprehensive learning repository covering core Java concepts, advanced topics
 
 ## 📖 Table of Contents
 
-### [How HashMap works internally](src/com/uk/map/DebugHashMap.java)
+### [How HashMap works internally?](src/com/uk/map/DebugHashMap.java)
 
-### [How ConcurrentHashMap works internally](src/com/uk/map/DebugConcurrentHashMap.java)
+### [How ConcurrentHashMap works internally?](src/com/uk/map/DebugConcurrentHashMap.java)
 
 ### [Stream API](src/com/uk/streamapi/stream/StreamOnCollection.java)
 
@@ -19,6 +19,8 @@ A comprehensive learning repository covering core Java concepts, advanced topics
 ### [Generics](src/com/uk/generic/Aquarium.java)
 
 - [What are generics in Java?](src/com/uk/generic/Aquarium.java)
+
+### [What is a Thread?](src/com/uk/asynchronous/Thread.java)
 
 ---
 
