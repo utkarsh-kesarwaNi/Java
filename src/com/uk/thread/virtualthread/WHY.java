@@ -21,4 +21,12 @@
  * Why can't we simply spawn 100,000 platform threads?
  * 1. Memory required by a Thread is an expensive reservation
  * 2. We can't have millions of Threads by provisioning more hardware memory (Vertical scaling)
+ *
+ * Virtual threads shine well for I/O bound operations.
+ * For CPU bound operation, platform threads work fine.
+ *
+ * Little's Law - L = λ times W,
+ * where L is Average number of concurrent requests or number of threads required
+ * λ is Arrival rate / throughput (requests per second)
+ * W is Average time a request spends in the system (latency, in seconds)
  */
