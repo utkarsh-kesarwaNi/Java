@@ -1,29 +1,46 @@
 package com.uk.thread.virtualthread;
 
-import java.util.concurrent.CountDownLatch;
+import jdk.management.VirtualThreadSchedulerMXBean;
+
+import java.lang.management.ManagementFactory;
 
 public class VirtualThread {
     private static void handleRequests() {
         System.out.println("starting the thread: " + Thread.currentThread());
+    }
+
+    private static void handleIOBoundRequests() {
+        System.out.println("starting IO bound task" + Thread.currentThread());
         try {
-            Thread.sleep(1000);
+            Thread.sleep(5000);
         } catch (InterruptedException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
-        System.out.println("terminating the thread: " + Thread.currentThread());
+        System.out.println("terminating IO bound task" + Thread.currentThread());
+    }
+
+    /*
+    * How we can monitor virtual threads, fork join pool state ?
+    */
+
+    private static void observeVirtualThreads() {
+        VirtualThreadSchedulerMXBean mxBean = ManagementFactory.getPlatformMXBean(VirtualThreadSchedulerMXBean.class);
+        System.out.println(mxBean); // [parallelism=12, size=0, mounted=0, queued=0]
+//        parallelism - number of threads which can run in parallel
+//        size - fork join pool size
+//        mounted - an estimate of the number of virtual threads that are currently mounted by the scheduler, -1 if not known
+//        queued - an estimate of the number of virtual threads that are queued to the scheduler to start or continue execution, -1 if not known
     }
 
     static void main() throws InterruptedException {
-        int threadCount = 5000;
-        CountDownLatch countDownLatch = new CountDownLatch(threadCount);
-        for(int i=1; i<=threadCount; i++) {
-//            Create virtual thread
-            Thread.startVirtualThread(() -> {
-                handleRequests();
-                countDownLatch.countDown();
-            });
-        }
-        countDownLatch.await();
+//        Thread platformThread = Thread.ofPlatform().unstarted(VirtualThread::handleRequests);
+
+        VirtualThread.observeVirtualThreads();
+        Thread virtualThread = Thread.ofVirtual().unstarted(VirtualThread::handleIOBoundRequests);
+        virtualThread.start();
+
+//        Waits for this thread to terminate or finish its execution
+        virtualThread.join();
     }
 }
 
